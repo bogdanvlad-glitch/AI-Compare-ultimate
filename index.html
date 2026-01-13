@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Compare – 10 000 IA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    padding:60px 20px 30px;
+    text-align:center;
+}
+
+header h1{
+    font-size:3rem;
+    font-weight:700;
+}
+
+header p{
+    margin-top:10px;
+    opacity:0.8;
+}
+
+.search-box{
+    max-width:520px;
+    margin:30px auto;
+}
+
+.search-box input{
+    width:100%;
+    padding:16px;
+    border-radius:14px;
+    border:none;
+    font-size:1rem;
+    outline:none;
+}
+
+.stats{
+    text-align:center;
+    opacity:0.7;
+    margin-bottom:20px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:20px;
+    padding:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    border-radius:18px;
+    padding:20px;
+    backdrop-filter:blur(10px);
+    transition:0.25s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    background:rgba(255,255,255,0.15);
+}
+
+.card h3{
+    font-size:1.05rem;
+    margin-bottom:6px;
+}
+
+.card span{
+    font-size:0.75rem;
+    opacity:0.6;
+}
+
+.card p{
+    font-size:0.85rem;
+    margin-top:10px;
+    line-height:1.4;
+    opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Compare</h1>
+    <p>La plus grande base d’outils IA au monde</p>
+
+    <div class="search-box">
+        <input type="text" id="search" placeholder="Rechercher une IA, une catégorie...">
+    </div>
+
+    <div class="stats" id="stats"></div>
+</header>
+
+<div class="container" id="aiContainer"></div>
+
+<script>
+const categories = [
+    "Texte","Image","Vidéo","Audio","Code",
+    "Marketing","Business","Productivité",
+    "Design","Data","Finance","SEO",
+    "Gaming","Éducation","Santé","No-Code"
+];
+
+const TOTAL_AI = 10000;
+const aiList = [];
+
+// Génération massive
+for(let i = 1; i <= TOTAL_AI; i++){
+    const cat = categories[i % categories.length];
+    aiList.push({
+        name: "AI Tool " + i,
+        category: cat,
+        description: "AI Tool " + i + " est une intelligence artificielle spécialisée en " + cat.toLowerCase() + "."
+    });
+}
+
+const container = document.getElementById("aiContainer");
+const searchInput = document.getElementById("search");
+const stats = document.getElementById("stats");
+
+function render(list){
+    container.innerHTML = "";
+    stats.textContent = list.length + " IA affichées";
+
+    const fragment = document.createDocumentFragment();
+
+    list.forEach(ai => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <h3>${ai.name}</h3>
+            <span>${ai.category}</span>
+            <p>${ai.description}</p>
+        `;
+        fragment.appendChild(card);
+    });
+
+    container.appendChild(fragment);
+}
+
+// Recherche optimisée
+searchInput.addEventListener("input", () => {
+    const value = searchInput.value.toLowerCase();
+    const filtered = aiList.filter(ai =>
+        ai.name.toLowerCase().includes(value) ||
+        ai.category.toLowerCase().includes(value)
+    );
+    render(filtered);
+});
+
+// Initialisation
+render(aiList);
+</script>
+
+</body>
+</html>
